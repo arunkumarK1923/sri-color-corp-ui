@@ -1,0 +1,1107 @@
+<html lang="en" class="scroll-smooth"><head><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brush &amp; Beyond Painting Service | Coimbatore &amp; Tiruppur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            900: '#0F172A',
+                        },
+                        terracotta: {
+                            50: '#FDF5F2',
+                            100: '#FCE8E0',
+                            500: '#E05A2B',
+                            600: '#C8481D',
+                            700: '#A63814',
+                        },
+                        amber: {
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        sand: {
+                            50: '#FAF9F6',
+                            100: '#F3F1EC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.bottom-4{bottom:1rem}.left-0{left:0px}.left-4{left:1rem}.right-0{right:0px}.right-4{right:1rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1\.5{margin-bottom:0.375rem}.mb-12{margin-bottom:3rem}.mb-14{margin-bottom:3.5rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-1\.5{margin-left:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-96{height:24rem}.h-full{height:100%}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-20{width:5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-96{width:24rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/4{--tw-translate-x:-25%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-12{--tw-translate-y:-3rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-1\/4{--tw-translate-x:25%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-1\/4{--tw-translate-y:25%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.scroll-smooth{scroll-behavior:smooth}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-terracotta-500{--tw-border-opacity:1;border-color:rgb(224 90 43 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-sand-50{--tw-bg-opacity:1;background-color:rgb(250 249 246 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-850{--tw-bg-opacity:1;background-color:rgb(23 32 51 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-terracotta-100{--tw-bg-opacity:1;background-color:rgb(252 232 224 / var(--tw-bg-opacity, 1))}.bg-terracotta-50{--tw-bg-opacity:1;background-color:rgb(253 245 242 / var(--tw-bg-opacity, 1))}.bg-terracotta-500{--tw-bg-opacity:1;background-color:rgb(224 90 43 / var(--tw-bg-opacity, 1))}.bg-terracotta-500\/10{background-color:rgb(224 90 43 / 0.1)}.bg-terracotta-500\/15{background-color:rgb(224 90 43 / 0.15)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-slate-900{--tw-gradient-from:#0F172A var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900\/75{--tw-gradient-from:rgb(15 23 42 / 0.75) var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-terracotta-500{--tw-gradient-from:#E05A2B var(--tw-gradient-from-position);--tw-gradient-to:rgb(224 90 43 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-terracotta-600{--tw-gradient-from:#C8481D var(--tw-gradient-from-position);--tw-gradient-to:rgb(200 72 29 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sand-50{--tw-gradient-to:rgb(250 249 246 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #FAF9F6 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-600{--tw-gradient-to:#D97706 var(--tw-gradient-to-position)}.to-sand-100\/70{--tw-gradient-to:rgb(243 241 236 / 0.7) var(--tw-gradient-to-position)}.to-slate-800{--tw-gradient-to:#1e293b var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-cover{object-fit:cover}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-10{padding-bottom:2.5rem}.pb-16{padding-bottom:4rem}.pb-24{padding-bottom:6rem}.pb-6{padding-bottom:1.5rem}.pt-10{padding-top:2.5rem}.pt-14{padding-top:3.5rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-display{font-family:Plus Jakarta Sans, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.12\]{line-height:1.12}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-terracotta-500{--tw-text-opacity:1;color:rgb(224 90 43 / var(--tw-text-opacity, 1))}.text-terracotta-600{--tw-text-opacity:1;color:rgb(200 72 29 / var(--tw-text-opacity, 1))}.text-terracotta-700{--tw-text-opacity:1;color:rgb(166 56 20 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-400::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184 / var(--tw-placeholder-opacity, 1))}.accent-terracotta-500{accent-color:#E05A2B}.opacity-10{opacity:0.1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_20px_rgba\(0\2c 0\2c 0\2c 0\.08\)\]{--tw-shadow:0 -4px 20px rgba(0,0,0,0.08);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-slate-900\/10{--tw-shadow-color:rgb(15 23 42 / 0.1);--tw-shadow:var(--tw-shadow-colored)}.shadow-slate-900\/15{--tw-shadow-color:rgb(15 23 42 / 0.15);--tw-shadow:var(--tw-shadow-colored)}.shadow-slate-900\/5{--tw-shadow-color:rgb(15 23 42 / 0.05);--tw-shadow:var(--tw-shadow-colored)}.shadow-terracotta-500\/20{--tw-shadow-color:rgb(224 90 43 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-terracotta-500\/25{--tw-shadow-color:rgb(224 90 43 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-terracotta-500\/30{--tw-shadow-color:rgb(224 90 43 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-terracotta-500 *::selection{--tw-bg-opacity:1;background-color:rgb(224 90 43 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-terracotta-500::selection{--tw-bg-opacity:1;background-color:rgb(224 90 43 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.hover\:border-slate-400:hover{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-sand-100:hover{--tw-bg-opacity:1;background-color:rgb(243 241 236 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-600:hover{--tw-bg-opacity:1;background-color:rgb(200 72 29 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-amber-400:hover{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.hover\:text-amber-500:hover{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-600:hover{--tw-text-opacity:1;color:rgb(200 72 29 / var(--tw-text-opacity, 1))}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-slate-900\/5:hover{--tw-shadow-color:rgb(15 23 42 / 0.05);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-terracotta-500:focus{--tw-border-opacity:1;border-color:rgb(224 90 43 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-terracotta-500\/20:focus{--tw-ring-color:rgb(224 90 43 / 0.2)}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-terracotta-500{--tw-bg-opacity:1;background-color:rgb(224 90 43 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-10{padding:2.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pb-12{padding-bottom:3rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:justify-start{justify-content:flex-start}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:gap-8{gap:2rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:pb-24{padding-bottom:6rem}.lg\:pt-20{padding-top:5rem}.lg\:text-left{text-align:left}.lg\:text-\[3\.4rem\]{font-size:3.4rem}}</style></head>
+<body class="bg-sand-50 text-slate-800 antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Top Contact Bar -->
+    <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-4 h-4 text-terracotta-500 shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Serving Residential, Commercial &amp; Industrial Spaces across <strong>Coimbatore &amp; Tiruppur</strong></span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="tel:9080037569" class="flex items-center gap-1.5 hover:text-amber-500 transition-colors font-medium" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone w-3.5 h-3.5 text-amber-500"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                    <span>+91 90800 37569</span>
+                </a>
+                <a href="mailto:k21ishore@gmail.com" class="hidden md:flex items-center gap-1.5 hover:text-amber-500 transition-colors" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail w-3.5 h-3.5 text-terracotta-500"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                    <span>k21ishore@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-terracotta-500 to-amber-600 flex items-center justify-center text-white shadow-md shadow-terracotta-500/20 group-hover:scale-105 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="paint-roller" aria-hidden="true" class="lucide lucide-paint-roller w-6 h-6"><rect width="16" height="6" x="2" y="2" rx="2"></rect><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect width="4" height="6" x="8" y="16" rx="1"></rect></svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 block leading-none">
+                            Brush <span class="text-terracotta-500">&amp;</span> Beyond
+                        </span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 block mt-0.5">
+                            Painting Service
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+                    <a href="#services" class="hover:text-terracotta-600 transition-colors">Services</a>
+                    <a href="#estimator" class="hover:text-terracotta-600 transition-colors">Cost Estimator</a>
+                    <a href="#process" class="hover:text-terracotta-600 transition-colors">Our Process</a>
+                    <a href="#quote" class="hover:text-terracotta-600 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTAs -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="tel:9080037569" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-800 font-semibold text-sm hover:bg-slate-100 transition-colors" target="_blank" rel="noopener noreferrer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-call" aria-hidden="true" class="lucide lucide-phone-call w-4 h-4 text-terracotta-600"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                        <span>9080037569</span>
+                    </a>
+                    <a href="#quote" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-md shadow-terracotta-500/25 transition-all">
+                        <span>Free Site Visit</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true" class="lucide lucide-menu w-6 h-6"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-3 shadow-xl">
+            <a href="#services" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-sand-100">Our Services</a>
+            <a href="#estimator" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-sand-100">Instant Cost Estimator</a>
+            <a href="#process" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-sand-100">Why Choose Us &amp; Process</a>
+            <a href="#quote" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-sand-100">Request Free Quote</a>
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-3">
+                <a href="tel:9080037569" class="flex items-center justify-center gap-2 py-3 rounded-xl border border-slate-300 font-semibold text-sm text-slate-800" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone w-4 h-4 text-terracotta-500"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                    Call Now
+                </a>
+                <a href="#quote" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-terracotta-500 font-semibold text-sm text-white">
+                    Free Estimate
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative overflow-hidden pt-10 pb-16 lg:pt-20 lg:pb-24 bg-gradient-to-b from-white via-sand-50 to-sand-100/70">
+        <!-- Subtle Decorative Architectural Swatches -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-96 h-96 bg-terracotta-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-50 border border-terracotta-200 text-terracotta-700 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+                        Trusted Painting Contractors in Coimbatore &amp; Tiruppur
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-slate-900 tracking-tight leading-[1.12]">
+                        Transforming Spaces with <span class="text-transparent bg-clip-text bg-gradient-to-r from-terracotta-600 to-amber-600">Precision &amp; Colour</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        From multi-layer interior &amp; exterior wall finishes to bespoke designer textures, luxury PU wood polishing, and heavy-duty industrial metal coatings—we deliver flawless, long-lasting results across Coimbatore and Tiruppur.
+                    </p>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#quote" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-display font-bold text-base shadow-lg shadow-terracotta-500/30 transition-all hover:-translate-y-0.5">
+                            <span>Get a Free Estimate</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clipboard-check" aria-hidden="true" class="lucide lucide-clipboard-check w-5 h-5"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+                        </a>
+                        <a href="tel:9080037569" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-base shadow-lg shadow-slate-900/15 transition-all hover:-translate-y-0.5" target="_blank" rel="noopener noreferrer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-call" aria-hidden="true" class="lucide lucide-phone-call w-5 h-5 text-amber-500"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                            <span>Call Now: 9080037569</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-500">Laser / Tape Sq.Ft. Transparency</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">5-Step</div>
+                            <div class="text-xs sm:text-sm text-slate-500">Surface Prep Protocol</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">On-Time</div>
+                            <div class="text-xs sm:text-sm text-slate-500">Supervised Delivery</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Architectural Visual Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-white p-3 shadow-2xl shadow-slate-900/10 border border-slate-200/80">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Modern freshly painted residential living space" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/1E293B/FFFFFF?text=Brush+%26+Beyond+Painting';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 text-xs font-bold uppercase tracking-wider mb-1.5">
+                                    Residential &amp; Commercial
+                                </span>
+                                <p class="font-display font-bold text-lg leading-snug">
+                                    Villas, Apartments, Textile Units &amp; Showrooms
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Swatch Strip inside card -->
+                        <div class="mt-3 p-3.5 rounded-2xl bg-sand-50 border border-slate-200/60 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Quick Cost Check</p>
+                                <p class="text-sm font-bold text-slate-900">Calculate your project ballpark</p>
+                            </div>
+                            <a href="#estimator" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+                                <span>Try Estimator</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calculator" aria-hidden="true" class="lucide lucide-calculator w-4 h-4"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SERVICES GRID -->
+    <section id="services" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-terracotta-600 font-bold text-xs uppercase tracking-widest">Specialized Contracting</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+                    Comprehensive Painting &amp; Surface Finishes
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    We follow manufacturer-recommended surface preparation and application standards using top-grade emulsions, sealers, and industrial coatings.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- Service 1: Interior & Exterior Wall Painting -->
+                <div class="group rounded-3xl bg-sand-50 border border-slate-200/80 p-6 sm:p-8 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 hover:border-terracotta-300 transition-all">
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0 group-hover:bg-terracotta-500 group-hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" aria-hidden="true" class="lucide lucide-home w-7 h-7"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600">
+                            Multi-Layer Prep
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+                        Interior &amp; Exterior Wall Painting
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Engineered for durability against Tamil Nadu's heat and monsoon cycles. Our rigorous multi-layer system guarantees smooth, peel-free, vibrant walls.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-200/80 pt-4">
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-terracotta-500 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span>Mechanical scraping, sanding &amp; crack-filling</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-terracotta-500 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span><strong>2 coats of wall putty</strong> + 1 coat alkali-resistant primer</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-terracotta-500 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span><strong>2 finishing coats</strong> of washable luxury or weatherproof emulsion</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: Designer Wall Textures -->
+                <div class="group rounded-3xl bg-sand-50 border border-slate-200/80 p-6 sm:p-8 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 hover:border-amber-300 transition-all">
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-7 h-7"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600">
+                            Feature Walls
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+                        Designer Wall Textures
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Turn ordinary living room backdrops, foyers, and office reception walls into architectural focal points with handcrafted metallic and matte textures.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5 border-t border-slate-200/80 pt-4 text-sm">
+                        <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200/70 font-medium text-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Sponge Finish
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200/70 font-medium text-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-terracotta-500"></span> Honeycomb
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200/70 font-medium text-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Bubble Texture
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200/70 font-medium text-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-terracotta-500"></span> Pebble Finish
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Wood Polishing & Restoration -->
+                <div class="group rounded-3xl bg-sand-50 border border-slate-200/80 p-6 sm:p-8 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 hover:border-terracotta-300 transition-all">
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0 group-hover:bg-terracotta-500 group-hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers w-7 h-7"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600">
+                            Teak &amp; Hardwood
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+                        Wood Polishing &amp; Restoration
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Bring out the rich natural grain of main teak doors, pooja rooms, wardrobes, and antique furniture with dust-free sanding and spray-applied coatings.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-200/80 pt-4">
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-terracotta-500 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span>Wood stain color matching &amp; grain filler preparation</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-terracotta-500 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span>High-build <strong>Melamine sealers</strong> for smooth, sealed pores</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-terracotta-500 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span>Mirror-like <strong>Glossy &amp; silky Matte PU (Polyurethane)</strong> topcoats</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Industrial & Metal Coatings -->
+                <div class="group rounded-3xl bg-sand-50 border border-slate-200/80 p-6 sm:p-8 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 hover:border-slate-400 transition-all">
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-800 flex items-center justify-center shrink-0 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="factory" aria-hidden="true" class="lucide lucide-factory w-7 h-7"><path d="M12 16h.01"></path><path d="M16 16h.01"></path><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"></path><path d="M8 16h.01"></path></svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600">
+                            Coimbatore &amp; Tiruppur Mills
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+                        Industrial &amp; Metal Coatings
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Heavy-duty anti-corrosive protection for Tiruppur garment factories, Coimbatore engineering workshops, warehouse trusses, gates, and safety grills.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-200/80 pt-4">
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-slate-800 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span>Wire-brushing, descaling &amp; chemical <strong>rust converters</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-slate-800 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span>Red-oxide, zinc chromate &amp; anti-corrosive <strong>protective primers</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4 text-slate-800 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                            <span>High-durability <strong>synthetic enamel &amp; industrial epoxy finishes</strong></span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE QUICK ESTIMATE CALCULATOR -->
+    <section id="estimator" class="py-16 lg:py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Subtle background grid pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="text-amber-500 font-bold text-xs uppercase tracking-widest">Instant Budget Planner</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                    Quick Painting Cost Estimator
+                </h2>
+                <p class="text-slate-300 mt-3 text-base sm:text-lg">
+                    Adjust your approximate paintable area, project scope, and finish tier to get an instant ballpark figure in INR (₹) including material &amp; skilled labour.
+                </p>
+            </div>
+
+            <div class="max-w-5xl mx-auto bg-slate-850 border border-slate-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    
+                    <!-- Controls Column -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- 1. Square Footage Input & Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="sqft-input" class="font-display font-semibold text-sm sm:text-base text-slate-200">
+                                    Approximate Paintable Area (Sq. Ft.)
+                                </label>
+                                <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5">
+                                    <input type="number" id="sqft-input" min="100" max="25000" step="50" value="1500" class="w-20 bg-transparent text-right font-display font-bold text-amber-400 focus:outline-none">
+                                    <span class="text-xs text-slate-400 ml-1.5">sq.ft</span>
+                                </div>
+                            </div>
+                            <input type="range" id="sqft-slider" min="200" max="10000" step="100" value="1500" class="w-full h-2.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-terracotta-500">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5">
+                                <span>200 sq.ft (1 Room)</span>
+                                <span>2,500 sq.ft (2BHK)</span>
+                                <span>5,000+ sq.ft (Villa/Commercial)</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Service Type Selector -->
+                        <div>
+                            <label class="block font-display font-semibold text-sm sm:text-base text-slate-200 mb-2.5">
+                                Select Service Scope
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="service-options">
+                                <button type="button" data-service="interior_repaint" class="service-btn active text-left p-3.5 rounded-2xl border-2 border-terracotta-500 bg-terracotta-500/15 transition-all">
+                                    <div class="font-bold text-sm text-white">Interior Repainting</div>
+                                    <div class="text-xs text-slate-300 mt-0.5">Touch-up putty, primer + 2 coats</div>
+                                </button>
+                                <button type="button" data-service="fresh_interior" class="service-btn text-left p-3.5 rounded-2xl border border-slate-700 bg-slate-900/60 hover:border-slate-500 transition-all">
+                                    <div class="font-bold text-sm text-white">Fresh Interior with Putty</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Full 2 coats putty, primer + 2 coats</div>
+                                </button>
+                                <button type="button" data-service="exterior" class="service-btn text-left p-3.5 rounded-2xl border border-slate-700 bg-slate-900/60 hover:border-slate-500 transition-all">
+                                    <div class="font-bold text-sm text-white">Exterior Painting</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Washing, crack-seal, primer + 2 coats</div>
+                                </button>
+                                <button type="button" data-service="wood_polish" class="service-btn text-left p-3.5 rounded-2xl border border-slate-700 bg-slate-900/60 hover:border-slate-500 transition-all">
+                                    <div class="font-bold text-sm text-white">Wood Polish (Melamine / PU)</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Sanding, stain, sealer + topcoats</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Paint Tier Selector -->
+                        <div>
+                            <label class="block font-display font-semibold text-sm sm:text-base text-slate-200 mb-2.5">
+                                Select Paint / Finish Tier
+                            </label>
+                            <div class="grid grid-cols-3 gap-3" id="tier-options">
+                                <button type="button" data-tier="economy" class="tier-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/60 hover:border-slate-500 text-center transition-all">
+                                    <div class="font-bold text-sm text-white">Economy</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">Tractor / Ace / Melamine</div>
+                                </button>
+                                <button type="button" data-tier="premium" class="tier-btn active p-3 rounded-2xl border-2 border-amber-500 bg-amber-500/15 text-center transition-all">
+                                    <div class="font-bold text-sm text-white">Premium</div>
+                                    <div class="text-[11px] text-amber-300 mt-0.5">Apcolite / Apex / 1K PU</div>
+                                </button>
+                                <button type="button" data-tier="luxury" class="tier-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/60 hover:border-slate-500 text-center transition-all">
+                                    <div class="font-bold text-sm text-white">Luxury</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">Royale / Ultima / 2K PU</div>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Output Summary Card -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 p-6 sm:p-8 shadow-inner">
+                            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                                <span>Estimated Ballpark Range</span>
+                                <span id="est-rate-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400">₹20 – ₹24 / sq.ft</span>
+                            </div>
+
+                            <div class="my-4">
+                                <div id="est-total-display" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">₹30,000 – ₹36,000</div>
+                                <p id="est-summary-text" class="text-xs sm:text-sm text-slate-300 mt-2">For <strong>1,500 sq.ft</strong> • Interior Repainting • Premium Tier</p>
+                            </div>
+
+                            <div class="space-y-2 border-t border-slate-700/80 pt-4 mb-6 text-xs text-slate-300">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-4 h-4 text-amber-500 shrink-0"><path d="M20 6 9 17l-5-5"></path></svg>
+                                    <span>Includes branded materials, tools &amp; skilled labour</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-4 h-4 text-amber-500 shrink-0"><path d="M20 6 9 17l-5-5"></path></svg>
+                                    <span>Floor &amp; furniture masking protection included</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" aria-hidden="true" class="lucide lucide-info w-4 h-4 text-slate-400 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                                    <span>Exact quote confirmed after free on-site measurement</span>
+                                </div>
+                            </div>
+
+                            <button type="button" id="apply-estimate-btn" class="w-full py-4 px-6 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-terracotta-500/25 flex items-center justify-center gap-2 transition-all">
+                                <span>Request Formal Site Visit</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-5 h-5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHY CHOOSE US / PROCESS -->
+    <section id="process" class="py-16 lg:py-24 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-terracotta-600 font-bold text-xs uppercase tracking-widest">The Brush &amp; Beyond Standard</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+                    Why Homeowners &amp; Businesses Trust Us
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    No hidden material markups, no rushed single-coat shortcuts, and zero guesswork in measurement.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Pillar 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta-50 text-terracotta-600 font-display font-extrabold text-lg flex items-center justify-center mb-4">
+                        01
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">
+                        Transparent Sq. Ft. Measurement
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        We measure actual paintable wall and ceiling square footage right in front of you and provide an itemized written quotation before starting.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 font-display font-extrabold text-lg flex items-center justify-center mb-4">
+                        02
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">
+                        Strict Surface Prep Workflow
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        80% of paint longevity depends on preparation. We never skip scraping, dampness checks, 2-coat putty leveling, sanding, or primer bonding.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta-50 text-terracotta-600 font-display font-extrabold text-lg flex items-center justify-center mb-4">
+                        03
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">
+                        Skilled Site Supervision
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Experienced applicators supervised on-site ensure crisp ceiling-to-wall cut-ins, uniform roller stipple, and thorough post-work cleanup.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 font-display font-extrabold text-lg flex items-center justify-center mb-4">
+                        04
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">
+                        Clear Terms &amp; Genuine Paints
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Sealed factory buckets from Asian Paints, Berger, Dulux, and Nippon opened on-site with transparent milestone-based payment terms.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT / REQUEST QUOTE FORM -->
+    <section id="quote" class="py-16 lg:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Left Column: Direct Contact Info & Service Areas -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-terracotta-600 font-bold text-xs uppercase tracking-widest">Book Your Inspection</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+                            Get a Free On-Site Measurement &amp; Quote
+                        </h2>
+                        <p class="text-slate-600 mt-3 text-base leading-relaxed">
+                            Planning to repaint your home, new villa, apartment, or commercial facility? Reach out directly or fill in the form for a callback within 2 business hours.
+                        </p>
+                    </div>
+
+                    <!-- Direct Contact Cards -->
+                    <div class="space-y-3.5">
+                        <a href="tel:9080037569" class="flex items-center gap-4 p-4 rounded-2xl bg-sand-50 border border-slate-200 hover:border-terracotta-400 transition-all group" target="_blank" rel="noopener noreferrer">
+                            <div class="w-12 h-12 rounded-xl bg-terracotta-500 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-call" aria-hidden="true" class="lucide lucide-phone-call w-6 h-6"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Direct Call / WhatsApp</div>
+                                <div class="font-display font-extrabold text-xl text-slate-900">+91 90800 37569</div>
+                            </div>
+                        </a>
+
+                        <a href="mailto:k21ishore@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl bg-sand-50 border border-slate-200 hover:border-amber-400 transition-all group" target="_blank" rel="noopener noreferrer">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail w-6 h-6"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Email Quotations &amp; BOQs</div>
+                                <div class="font-display font-bold text-base sm:text-lg text-slate-900 break-all">k21ishore@gmail.com</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Service Areas Box -->
+                    <div class="p-5 rounded-2xl bg-slate-900 text-white">
+                        <div class="flex items-center gap-2 font-display font-bold text-base mb-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-5 h-5 text-terracotta-500"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Active Service Coverage</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <strong>Coimbatore:</strong> RS Puram, Saibaba Colony, Race Course, Peelamedu, Avinashi Road, Saravanampatti, Vadavalli, Singanallur, Podanur &amp; Pollachi Road.<br class="my-1">
+                            <strong>Tiruppur:</strong> Avinashi, Kangeyam Road, Kumaran Road, Palladam Road, Perumanallur &amp; surrounding industrial estates.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Quote Form -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-3xl bg-sand-50 border border-slate-200 p-6 sm:p-10 shadow-lg shadow-slate-900/5">
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mb-6">
+                            Request Your Free Estimate
+                        </h3>
+
+                        <form id="quote-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <!-- Name -->
+                                <div>
+                                    <label for="client-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                        Your Name <span class="text-terracotta-600">*</span>
+                                    </label>
+                                    <input type="text" id="client-name" required="" placeholder="e.g., Karthik Subramanian" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                                </div>
+
+                                <!-- Phone -->
+                                <div>
+                                    <label for="client-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                        Phone Number <span class="text-terracotta-600">*</span>
+                                    </label>
+                                    <input type="tel" id="client-phone" required="" pattern="[0-9+\s-]{10,15}" placeholder="e.g., 98422 XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <!-- Location -->
+                                <div>
+                                    <label for="client-location" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                        Location (Coimbatore / Tiruppur) <span class="text-terracotta-600">*</span>
+                                    </label>
+                                    <input type="text" id="client-location" required="" placeholder="e.g., Saravanampatti, Coimbatore" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                                </div>
+
+                                <!-- Approx Sq Ft -->
+                                <div>
+                                    <label for="client-sqft" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                        Approx. Area (Sq. Ft.)
+                                    </label>
+                                    <input type="text" id="client-sqft" placeholder="e.g., 1500 sq.ft or 2BHK" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                                </div>
+                            </div>
+
+                            <!-- Project Type -->
+                            <div>
+                                <label for="client-project" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Project Type <span class="text-terracotta-600">*</span>
+                                </label>
+                                <select id="client-project" required="" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                                    <option value="Interior &amp; Exterior Wall Painting">Interior &amp; Exterior Wall Painting</option>
+                                    <option value="Fresh Interior Painting with 2-Coat Putty">Fresh Interior Painting with 2-Coat Putty</option>
+                                    <option value="Designer Wall Textures (Sponge/Honeycomb/Pebble)">Designer Wall Textures (Sponge / Honeycomb / Pebble)</option>
+                                    <option value="Wood Polishing &amp; Restoration (Melamine/PU)">Wood Polishing &amp; Restoration (Melamine / PU)</option>
+                                    <option value="Industrial &amp; Metal Coatings (Epoxy/Enamel)">Industrial &amp; Metal Coatings (Epoxy / Enamel)</option>
+                                    <option value="Complete Villa / Commercial Turnkey Painting">Complete Villa / Commercial Turnkey Painting</option>
+                                </select>
+                            </div>
+
+                            <!-- Additional Notes -->
+                            <div>
+                                <label for="client-notes" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Additional Requirements (Optional)
+                                </label>
+                                <textarea id="client-notes" rows="3" placeholder="Tell us about dampness issues, preferred paint brand, or preferred visit timing..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-display font-bold text-base shadow-lg shadow-terracotta-500/25 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5">
+                                <span>Submit Free Quote Request</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true" class="lucide lucide-send w-5 h-5"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-24 sm:pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-terracotta-500 flex items-center justify-center text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="paint-roller" aria-hidden="true" class="lucide lucide-paint-roller w-5 h-5"><rect width="16" height="6" x="2" y="2" rx="2"></rect><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect width="4" height="6" x="8" y="16" rx="1"></rect></svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">
+                            Brush <span class="text-terracotta-500">&amp;</span> Beyond
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Residential, commercial, and industrial painting contractors delivering precision surface prep and lasting finishes across Coimbatore &amp; Tiruppur.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Our Services</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#services" class="hover:text-amber-400 transition-colors">Interior &amp; Exterior Wall Painting</a></li>
+                        <li><a href="#services" class="hover:text-amber-400 transition-colors">Designer Wall Textures</a></li>
+                        <li><a href="#services" class="hover:text-amber-400 transition-colors">Melamine &amp; PU Wood Polishing</a></li>
+                        <li><a href="#services" class="hover:text-amber-400 transition-colors">Industrial &amp; Metal Coatings</a></li>
+                        <li><a href="#estimator" class="hover:text-amber-400 transition-colors">Instant Painting Cost Calculator</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-4 h-4 text-terracotta-500 shrink-0 mt-1"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Coimbatore &amp; Tiruppur, Tamil Nadu, India</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone w-4 h-4 text-amber-500 shrink-0"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                            <a href="tel:9080037569" class="text-white font-semibold hover:text-amber-400 transition-colors" target="_blank" rel="noopener noreferrer">+91 90800 37569</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail w-4 h-4 text-terracotta-500 shrink-0"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                            <a href="mailto:k21ishore@gmail.com" class="hover:text-amber-400 transition-colors" target="_blank" rel="noopener noreferrer">k21ishore@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© <span id="current-year">2026</span> Brush &amp; Beyond Painting Service. All rights reserved.</p>
+                <p>Coimbatore • Tiruppur • Tamil Nadu</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom Action Bar -->
+    <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 p-2.5 grid grid-cols-2 gap-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <a href="tel:9080037569" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-900 text-white font-display font-bold text-sm" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-call" aria-hidden="true" class="lucide lucide-phone-call w-4 h-4 text-amber-400"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+            <span>Call 9080037569</span>
+        </a>
+        <a href="#quote" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-terracotta-500 text-white font-display font-bold text-sm">
+            <span>Free Estimate</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+    </div>
+
+    <!-- Quote Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center transform transition-all">
+            <div class="w-16 h-16 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-9 h-9"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-slate-900 mb-2">
+                Quote Request Received!
+            </h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5" id="modal-summary">
+                Thank you! Our Brush &amp; Beyond supervisor will call you shortly to schedule your free on-site measurement.
+            </p>
+            <div class="p-3.5 rounded-2xl bg-sand-50 border border-slate-200 text-xs text-slate-600 mb-6">
+                Need urgent assistance? Call us directly at <a href="tel:9080037569" class="font-bold text-terracotta-600 underline" target="_blank" rel="noopener noreferrer">9080037569</a>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a id="modal-mailto-link" href="mailto:k21ishore@gmail.com" class="flex-1 py-3 px-4 rounded-xl border border-slate-300 text-slate-800 font-semibold text-sm hover:bg-slate-50 transition-colors" target="_blank" rel="noopener noreferrer">
+                    Send via Email App
+                </a>
+                <button type="button" id="close-modal-btn" class="flex-1 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // The API submission is handled alongside the confirmation modal below.
+            // Keeping the form binding in one place prevents duplicate submissions.
+            const initialQuoteForm = document.getElementById('quote-form');
+            if (false && initialQuoteForm) {
+                initialQuoteForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const submitBtn = initialQuoteForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Submit';
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = '<span class="inline-flex items-center gap-2"><svg class="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Scheduling...</span>';
+                    }
+
+                    const formData = {
+                        fullName: document.getElementById('full-name')?.value || '',
+                        phone: document.getElementById('phone-number')?.value || '',
+                        email: document.getElementById('email-address')?.value || undefined,
+                        location: document.getElementById('site-location')?.value || 'Coimbatore',
+                        serviceType: document.getElementById('service-type')?.value || 'Interior Painting',
+                        paintableAreaSqFt: Number(document.getElementById('approx-area')?.value) || 1500,
+                        preferredDate: document.getElementById('preferred-date')?.value || new Date().toISOString().split('T')[0],
+                        notes: document.getElementById('project-notes')?.value || ''
+                    };
+
+                    try {
+                        const response = await fetch('/api/v1/leads', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                        });
+                        const result = await response.json();
+                        console.log('Lead booked:', result);
+                    } catch (err) {
+                        console.warn('API submission notice:', err);
+                    } finally {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalBtnText;
+                        }
+                    }
+                });
+            }
+
+            // Initialize Lucide Icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // ==========================================
+            // INTERACTIVE COST ESTIMATOR LOGIC
+            // ==========================================
+            // Realistic INR per sq.ft rate matrix (Material + Labour in Coimbatore/Tiruppur)
+            const rateMatrix = {
+                interior_repaint: {
+                    label: 'Interior Repainting',
+                    economy: [14, 17],
+                    premium: [20, 24],
+                    luxury: [28, 34]
+                },
+                fresh_interior: {
+                    label: 'Fresh Interior with Putty',
+                    economy: [24, 28],
+                    premium: [30, 36],
+                    luxury: [38, 45]
+                },
+                exterior: {
+                    label: 'Exterior Painting',
+                    economy: [18, 22],
+                    premium: [25, 30],
+                    luxury: [34, 42]
+                },
+                wood_polish: {
+                    label: 'Wood Polish (Melamine / PU)',
+                    economy: [65, 80],
+                    premium: [95, 115],
+                    luxury: [135, 165]
+                }
+            };
+
+            const tierLabels = {
+                economy: 'Economy Tier',
+                premium: 'Premium Tier',
+                luxury: 'Luxury Tier'
+            };
+
+            let currentService = 'interior_repaint';
+            let currentTier = 'premium';
+
+            const sqftInput = document.getElementById('sqft-input');
+            const sqftSlider = document.getElementById('sqft-slider');
+            const estRateBadge = document.getElementById('est-rate-badge');
+            const estTotalDisplay = document.getElementById('est-total-display');
+            const estSummaryText = document.getElementById('est-summary-text');
+            const applyEstimateBtn = document.getElementById('apply-estimate-btn');
+
+            function formatINR(num) {
+                return '₹' + Math.round(num).toLocaleString('en-IN');
+            }
+
+            function updateEstimate() {
+                let sqft = parseInt(sqftInput.value, 10);
+                if (isNaN(sqft) || sqft < 50) sqft = 100;
+                if (sqft > 50000) sqft = 50000;
+
+                const serviceData = rateMatrix[currentService];
+                const [minRate, maxRate] = serviceData[currentTier];
+
+                const minTotal = sqft * minRate;
+                const maxTotal = sqft * maxRate;
+
+                estRateBadge.textContent = `₹${minRate} – ₹${maxRate} / sq.ft`;
+                estTotalDisplay.textContent = `${formatINR(minTotal)} – ${formatINR(maxTotal)}`;
+                estSummaryText.innerHTML = `For <strong>${sqft.toLocaleString('en-IN')} sq.ft</strong> • ${serviceData.label} • ${tierLabels[currentTier]}`;
+            }
+
+            // Sync Slider & Input
+            sqftSlider.addEventListener('input', (e) => {
+                sqftInput.value = e.target.value;
+                updateEstimate();
+            });
+
+            sqftInput.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value, 10);
+                if (!isNaN(val)) {
+                    sqftSlider.value = Math.min(Math.max(val, 200), 10000);
+                }
+                updateEstimate();
+            });
+
+            // Service Buttons
+            document.querySelectorAll('.service-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.service-btn').forEach(b => {
+                        b.classList.remove('active', 'border-2', 'border-terracotta-500', 'bg-terracotta-500/15');
+                        b.classList.add('border', 'border-slate-700', 'bg-slate-900/60');
+                    });
+                    btn.classList.remove('border', 'border-slate-700', 'bg-slate-900/60');
+                    btn.classList.add('active', 'border-2', 'border-terracotta-500', 'bg-terracotta-500/15');
+                    currentService = btn.dataset.service;
+                    updateEstimate();
+                });
+            });
+
+            // Tier Buttons
+            document.querySelectorAll('.tier-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tier-btn').forEach(b => {
+                        b.classList.remove('active', 'border-2', 'border-amber-500', 'bg-amber-500/15');
+                        b.classList.add('border', 'border-slate-700', 'bg-slate-900/60');
+                        b.querySelector('div:last-child').classList.replace('text-amber-300', 'text-slate-400');
+                    });
+                    btn.classList.remove('border', 'border-slate-700', 'bg-slate-900/60');
+                    btn.classList.add('active', 'border-2', 'border-amber-500', 'bg-amber-500/15');
+                    btn.querySelector('div:last-child').classList.replace('text-slate-400', 'text-amber-300');
+                    currentTier = btn.dataset.tier;
+                    updateEstimate();
+                });
+            });
+
+            // Transfer Estimator Values to Quote Form
+            applyEstimateBtn.addEventListener('click', () => {
+                const sqft = sqftInput.value || '1500';
+                const serviceLabel = rateMatrix[currentService].label;
+                const estText = estTotalDisplay.textContent;
+
+                document.getElementById('client-sqft').value = `${sqft} sq.ft`;
+                document.getElementById('client-notes').value = `Ballpark estimate generated: ${estText} (${serviceLabel}, ${tierLabels[currentTier]}). Please schedule a free site visit.`;
+
+                // Match dropdown if possible
+                const projectSelect = document.getElementById('client-project');
+                if (currentService === 'fresh_interior') {
+                    projectSelect.value = 'Fresh Interior Painting with 2-Coat Putty';
+                } else if (currentService === 'wood_polish') {
+                    projectSelect.value = 'Wood Polishing & Restoration (Melamine/PU)';
+                } else {
+                    projectSelect.value = 'Interior & Exterior Wall Painting';
+                }
+
+                document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => {
+                    document.getElementById('client-name').focus();
+                }, 600);
+            });
+
+            // Initialize calculation on load
+            updateEstimate();
+
+            // ==========================================
+            // QUOTE FORM SUBMISSION & MODAL
+            // ==========================================
+            const quoteForm = document.getElementById('quote-form');
+            const confirmationModal = document.getElementById('confirmation-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalSummary = document.getElementById('modal-summary');
+            const modalMailtoLink = document.getElementById('modal-mailto-link');
+
+            quoteForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('client-name').value.trim();
+                const phone = document.getElementById('client-phone').value.trim();
+                const location = document.getElementById('client-location').value.trim();
+                const sqft = document.getElementById('client-sqft').value.trim() || 'Not specified';
+                const project = document.getElementById('client-project').value;
+                const notes = document.getElementById('client-notes').value.trim() || 'None';
+                const submitBtn = quoteForm.querySelector('button[type="submit"]');
+                const originalLabel = submitBtn.innerHTML;
+                const parsedArea = Number.parseInt(sqft.replace(/[^0-9]/g, ''), 10);
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending your request…';
+
+                try {
+                    const response = await fetch('/api/v1/leads', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            fullName: name,
+                            phone,
+                            location,
+                            serviceType: project,
+                            paintableAreaSqFt: Number.isFinite(parsedArea) ? parsedArea : 1500,
+                            preferredDate: new Date().toISOString().slice(0, 10),
+                            notes
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Unable to save your request');
+                    }
+                } catch (error) {
+                    modalSummary.textContent = 'We could not send your request right now. Please call 9080037569 and our team will help you.';
+                    confirmationModal.classList.remove('hidden');
+                    confirmationModal.classList.add('flex');
+                    return;
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalLabel;
+                }
+
+                // Populate confirmation message
+                modalSummary.textContent = `Thank you, ${name}! We have logged your inquiry for ${project} in ${location}. Our team will reach out to ${phone} shortly.`;
+
+                // Construct pre-filled mailto link to k21ishore@gmail.com
+                const subject = encodeURIComponent(`New Painting Quote Request - ${name} (${location})`);
+                const body = encodeURIComponent(
+                    `Hello Brush & Beyond Painting Service,\n\n` +
+                    `I would like to request a free painting estimate:\n\n` +
+                    `Name: ${name}\n` +
+                    `Phone: ${phone}\n` +
+                    `Location: ${location}\n` +
+                    `Project Type: ${project}\n` +
+                    `Approx. Area: ${sqft}\n` +
+                    `Additional Notes: ${notes}\n`
+                );
+                modalMailtoLink.href = `mailto:k21ishore@gmail.com?subject=${subject}&body=${body}`;
+
+                // Show modal
+                confirmationModal.classList.remove('hidden');
+                confirmationModal.classList.add('flex');
+                quoteForm.reset();
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                confirmationModal.classList.add('hidden');
+                confirmationModal.classList.remove('flex');
+            });
+
+            confirmationModal.addEventListener('click', (e) => {
+                if (e.target === confirmationModal) {
+                    confirmationModal.classList.add('hidden');
+                    confirmationModal.classList.remove('flex');
+                }
+            });
+        });
+    </script>
+
+</body></html>
