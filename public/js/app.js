@@ -228,10 +228,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Populate confirmation message
     modalSummary.innerHTML = `Thank you, <strong>${name}</strong>! We have logged your inquiry for <strong>${project}</strong> in <strong>${location}</strong>. Our team will reach out to <strong>${phone}</strong> shortly.`;
 
-    // Construct pre-filled mailto link to k21ishore@gmail.com
+    // Construct pre-filled mailto link to info@sricolorscorporation.in
     const subject = encodeURIComponent(`New Painting Quote Request - ${name} (${location})`);
     const body = encodeURIComponent(
-      `Hello Brush & Beyond Painting Service,\n\n` +
+      `Hello Sri color corporation,\n\n` +
         `I would like to request a free painting estimate:\n\n` +
         `Name: ${name}\n` +
         `Phone: ${phone}\n` +
@@ -240,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `Approx. Area: ${sqft}\n` +
         `Additional Notes: ${notes}\n`
     );
-    modalMailtoLink.href = `mailto:k21ishore@gmail.com?subject=${subject}&body=${body}`;
+    modalMailtoLink.href = `mailto:info@sricolorscorporation.in?subject=${subject}&body=${body}`;
 
     // Show modal
     confirmationModal.classList.remove("hidden");
